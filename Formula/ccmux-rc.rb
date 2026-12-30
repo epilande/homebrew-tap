@@ -1,7 +1,7 @@
 class CcmuxRc < Formula
   desc "Monitor AI coding agent sessions running in tmux (release candidate)"
   homepage "https://github.com/epilande/ccmux"
-  version "1.4.8"
+  version "1.5.0-rc.1"
   license "MIT"
 
   on_macos do
@@ -10,22 +10,22 @@ class CcmuxRc < Formula
     # Approve/Deny buttons, inline reply, per-session grouping, and retraction
     # (ccmux falls back to osascript without it).
     resource "notifier" do
-      url "https://github.com/epilande/ccmux/releases/download/v1.4.8/ccmux-notifier.zip"
-      sha256 "dce85d269b83a515b320a473d45242a844bcefaa1998fe9bd6ecc3995b429b7c"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.0-rc.1/ccmux-notifier.zip"
+      sha256 "4d941b6c15f84257f3997b9851dbae519148aa4e3f504f4479c9305b6d1a1e1b"
     end
 
     if Hardware::CPU.arm?
-      url "https://github.com/epilande/ccmux/releases/download/v1.4.8/ccmux-macos-arm64"
-      sha256 "e26ac05b2e499796f8d30f95645eb872a1655eeb86c9aee6d55e6aead472020e"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.0-rc.1/ccmux-macos-arm64"
+      sha256 "3fd5a747246a8054c5bcce5f94a495855e0061ffdcecd824cbeb4d923d2fce4c"
     else
-      url "https://github.com/epilande/ccmux/releases/download/v1.4.8/ccmux-macos-x64"
-      sha256 "66a142e2b82058561fc72794f49129fa9d8ad9d2d1d23447c270b78f68393bd2"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.0-rc.1/ccmux-macos-x64"
+      sha256 "0d058fa72a0b950b0a61a150a4f52747927e779c882f7c11050550816e9717d3"
     end
   end
 
   on_linux do
-    url "https://github.com/epilande/ccmux/releases/download/v1.4.8/ccmux-linux-x64"
-    sha256 "fe8c36a94e3476ab2b1c1852e57b86f240eccedb874fb57556bfe70d7e775b68"
+    url "https://github.com/epilande/ccmux/releases/download/v1.5.0-rc.1/ccmux-linux-x64"
+    sha256 "127c8af7e2bd10d85f9629a7b36ba42b8f83d9f30f9eb014289cf9494128d908"
   end
 
   conflicts_with "ccmux", because: "both install a ccmux binary"
@@ -62,13 +62,13 @@ class CcmuxRc < Formula
   def caveats
     <<~EOS
       To switch back to the ccmux formula:
-        ccmux daemon stop
         brew uninstall ccmux-rc
         brew install epilande/tap/ccmux
-        ccmux setup
 
       If ccmux is already installed but unlinked, use
       "brew link ccmux" in place of the install step.
+
+      On Linux without lsof, run "ccmux daemon stop" before switching back.
     EOS
   end
 
