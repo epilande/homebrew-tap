@@ -1,7 +1,7 @@
 class CcmuxRc < Formula
   desc "Monitor AI coding agent sessions running in tmux (release candidate)"
   homepage "https://github.com/epilande/ccmux"
-  version "1.5.0"
+  version "1.5.1"
   license "MIT"
 
   on_macos do
@@ -10,22 +10,22 @@ class CcmuxRc < Formula
     # Approve/Deny buttons, inline reply, per-session grouping, and retraction
     # (ccmux falls back to osascript without it).
     resource "notifier" do
-      url "https://github.com/epilande/ccmux/releases/download/v1.5.0/ccmux-notifier.zip"
-      sha256 "7310d1aa993bf785724654e858662034927110dab0db798ae5bc882c21498cc3"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.1/ccmux-notifier.zip"
+      sha256 "ffaa45367e0f273ed55101e0f2f03887d33896240f20e66fb52463470208ff97"
     end
 
     if Hardware::CPU.arm?
-      url "https://github.com/epilande/ccmux/releases/download/v1.5.0/ccmux-macos-arm64"
-      sha256 "a33227cbf4b6766499af888692107933b0bd29d2d3c76bb7c61edac149af9b74"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.1/ccmux-macos-arm64"
+      sha256 "7ce31b0d6fba9ee148295240e5c00bd876ef461f68b84446b7a277516372b5ff"
     else
-      url "https://github.com/epilande/ccmux/releases/download/v1.5.0/ccmux-macos-x64"
-      sha256 "ccb2bfd9fd39261bd479501e74b808cfcf9eb93d0a1975221ec719c5742a0c9c"
+      url "https://github.com/epilande/ccmux/releases/download/v1.5.1/ccmux-macos-x64"
+      sha256 "441155e78a6c9f1562245877b8729b4c6db875dd00f35e492df59662590bbd25"
     end
   end
 
   on_linux do
-    url "https://github.com/epilande/ccmux/releases/download/v1.5.0/ccmux-linux-x64"
-    sha256 "966fb525e808b972beffd33df296491158bdb2ecd5df64b6514af02c2932045a"
+    url "https://github.com/epilande/ccmux/releases/download/v1.5.1/ccmux-linux-x64"
+    sha256 "7b35e0df0e11b1c7930428f5ee4af322447e7d1dabd8b35e1c9e7966dccb4916"
   end
 
   conflicts_with "ccmux", because: "both install a ccmux binary"
